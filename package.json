@@ -1,0 +1,28 @@
+{
+  "name": "ridesync-saas",
+  "version": "1.0.0",
+  "description": "RideSync SaaS - B2B2C platform for motorcycle/bicycle touring events",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "mobile:dev": "cd apps/mobile && flutter run",
+    "mobile:build:android": "cd apps/mobile && flutter build apk",
+    "mobile:build:ios": "cd apps/mobile && flutter build ios",
+    "web:dev": "cd apps/web && npm run dev",
+    "web:build": "cd apps/web && npm run build",
+    "backend:dev": "cd backend && go run cmd/main.go",
+    "backend:build": "cd backend && go build -o bin/server cmd/main.go",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd backend && go run scripts/migrate.go",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
